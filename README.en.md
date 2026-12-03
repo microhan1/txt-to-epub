@@ -4,7 +4,7 @@
 
 Turns a plain-text novel (.txt) into an EPUB you can read on a Ridipaper, Crema or Kindle. The encoding (EUC-KR, CP949, UTF-8, UTF-16) is detected automatically and chapters are split automatically. Several TXT files, one per episode, can also become one book. No server (except the update check, which can be turned off), no install, the original file is never touched.
 
-![Before and after](docs/before_after.png)
+![Before and after](assets/before_after.png)
 
 ## Download
 
@@ -39,7 +39,7 @@ A web-novel folder with one file per episode becomes one book. Drop the folder (
 - **Book title**: the folder's name when you dropped one folder, else what the file names share. The result is `<title>.epub` in the first file's folder.
 - The encoding is detected per file (EUC-KR and UTF-8 episodes can be mixed). The chapter pattern is not applied inside the files in this mode: one file is one chapter.
 
-![One book](docs/one_book.png)
+![One book](assets/one_book.png)
 
 *Figure: ten episode files with **One book** chosen; step 2 lists the files as chapters, in order. Korean UI.*
 
@@ -79,7 +79,7 @@ When it starts, the tool sends only its name (`txttoepub`) and version to the Ch
 
 If a newer version exists, a one-line notice appears at the bottom of the window. **Update** opens the Chaekgalpi tools page; **Later** hides that version (a newer one is shown again). Nothing is downloaded or replaced automatically.
 
-![Update notice line](docs/update_notice.png)
+![Update notice line](assets/update_notice.png)
 
 *Figure: the notice line, shown with a faked server reply (new version 0.2.0) in a test run. Korean UI.*
 
@@ -87,7 +87,7 @@ If a newer version exists, a one-line notice appears at the bottom of the window
 
 Tell us what's broken, awkward or missing with **Send feedback** at the top of the window, or at [https://chaekgalpi.co.kr/en/tools/txttoepub#feedback](https://chaekgalpi.co.kr/en/tools/txttoepub#feedback), no sign-in needed. The program only opens that page in your browser and sends nothing itself. [GitHub Issues](https://github.com/microhan1/txt-to-epub/issues) are welcome as before.
 
-![Send feedback link](docs/feedback_link.png)
+![Send feedback link](assets/feedback_link.png)
 
 *Figure: the 「의견 보내기」 (Send feedback) link at the top right of the window. Korean UI.*
 

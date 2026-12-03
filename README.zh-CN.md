@@ -4,7 +4,7 @@
 
 把纯文本小说（.txt）转换成可在 Ridipaper、Crema、Kindle 上阅读的 EPUB。自动识别编码（EUC-KR、CP949、UTF-8、UTF-16），自动分割章节。也可以把每话一个文件的多个 TXT 合成一本书。无服务器（仅检查新版本例外，可关闭）、无需安装、不修改原文件。
 
-![前后对比](docs/before_after.png)
+![前后对比](assets/before_after.png)
 
 ## 下载
 
@@ -39,7 +39,7 @@ python main.py novel.txt --encoding auto --chapter-pattern "^第.+章" --title "
 - **书名**：拖入一个文件夹时为文件夹名，拖入多个文件时为文件名的共有部分。结果保存为第一个文件所在文件夹下的 `<书名>.epub`。
 - 编码按文件分别识别（EUC-KR 和 UTF-8 的分话混在一起也可以）。此方式不在文件内部套用章节模式：一个文件就是一章。
 
-![合成一本](docs/one_book.png)
+![合成一本](assets/one_book.png)
 
 *图：放入 10 个分话文件并选中 **合成一本** 后的画面；第 2 步按顺序把文件列为章节。界面为韩语。*
 
@@ -79,7 +79,7 @@ python main.py novel.txt --epub3
 
 有新版本时，窗口底部会出现一行提示。按 **更新** 打开书签工具页面；按 **以后** 则不再提示该版本（有更新的版本时会再次提示）。不会自动下载或替换。
 
-![新版本提示行](docs/update_notice.png)
+![新版本提示行](assets/update_notice.png)
 
 *图：提示行画面。用伪造的服务器响应（新版本 0.2.0）显示的测试画面，界面为韩语。*
 
@@ -87,7 +87,7 @@ python main.py novel.txt --epub3
 
 问题、不便之处或想要的功能，可以通过窗口上方的 **发送反馈** 或 [https://chaekgalpi.co.kr/en/tools/txttoepub#feedback](https://chaekgalpi.co.kr/en/tools/txttoepub#feedback)（英文页面）提交，无需登录。程序只是用浏览器打开该页面，自己不发送任何内容。[GitHub Issues](https://github.com/microhan1/txt-to-epub/issues) 也照常接收。
 
-![发送反馈链接](docs/feedback_link.png)
+![发送反馈链接](assets/feedback_link.png)
 
 *图：窗口右上方的「의견 보내기」（发送反馈）链接，界面为韩语。*
 

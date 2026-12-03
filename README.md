@@ -4,7 +4,7 @@
 
 텍스트 파일(.txt) 소설을 리디페이퍼·크레마·킨들에서 읽을 수 있는 EPUB으로 바꿉니다. 인코딩(EUC-KR·CP949·UTF-8·UTF-16)을 자동으로 잡고, 챕터를 자동으로 나눕니다. 회차마다 나뉜 TXT 여러 개를 책 한 권으로 합칠 수도 있습니다. 서버 없음(새 버전 확인만 예외, 끌 수 있음), 설치 없음, 원본 무수정.
 
-![전후 비교](docs/before_after.png)
+![전후 비교](assets/before_after.png)
 
 ## 다운로드
 
@@ -39,7 +39,7 @@ python main.py novel.txt --encoding auto --chapter-pattern "^제\d+장" --title 
 - **책 제목**: 폴더 하나를 넣었으면 폴더 이름, 파일들을 넣었으면 파일명의 같은 부분이 기본값입니다. 결과는 첫 파일의 폴더에 `<책 제목>.epub`으로 저장됩니다.
 - 인코딩은 파일마다 따로 감지합니다(EUC-KR 회차와 UTF-8 회차가 섞여 있어도 됩니다). 파일 안의 챕터 패턴은 이 방식에서는 적용하지 않습니다(파일 하나 = 챕터 하나).
 
-![한 권으로](docs/one_book.png)
+![한 권으로](assets/one_book.png)
 
 *그림: 회차 파일 10개를 넣고 **한 권으로**를 고른 화면. 2단계 「챕터」에 파일이 챕터 순서대로 보입니다.*
 
@@ -79,7 +79,7 @@ python main.py novel.txt --epub3
 
 새 버전이 있으면 창 아래에 한 줄 알림이 나옵니다. **업데이트**를 누르면 책갈피 툴 페이지가 열리고, **다음에**를 누르면 그 버전은 다시 알리지 않습니다(더 새 버전이 나오면 다시 알림). 자동으로 내려받거나 바꾸지 않습니다.
 
-![새 버전 알림 줄](docs/update_notice.png)
+![새 버전 알림 줄](assets/update_notice.png)
 
 *그림: 알림 줄 화면. 서버 응답을 가짜(새 버전 0.2.0)로 넣어 띄운 시험 화면입니다.*
 
@@ -87,7 +87,7 @@ python main.py novel.txt --epub3
 
 안 되는 것·불편한 것·바라는 기능은 프로그램 위쪽의 **의견 보내기** 또는 [https://chaekgalpi.co.kr/tools/txttoepub#feedback](https://chaekgalpi.co.kr/tools/txttoepub#feedback)에서 로그인 없이 보낼 수 있습니다. 프로그램은 브라우저로 그 페이지를 열기만 하고 아무것도 보내지 않습니다. [GitHub Issues](https://github.com/microhan1/txt-to-epub/issues)도 그대로 받습니다.
 
-![의견 보내기 링크](docs/feedback_link.png)
+![의견 보내기 링크](assets/feedback_link.png)
 
 *그림: 창 위쪽 오른편의 「의견 보내기」 링크.*
 

@@ -4,7 +4,7 @@
 
 テキストファイル（.txt）の小説を、Ridipaper・Crema・Kindle で読める EPUB に変換します。エンコーディング（EUC-KR・CP949・UTF-8・UTF-16）を自動判定し、章を自動で分割します。話ごとに分かれた複数の TXT を一冊にまとめることもできます。サーバーなし（新しいバージョンの確認だけ例外、オフにできます）、インストールなし、元ファイルは変更しません。
 
-![変換前後](docs/before_after.png)
+![変換前後](assets/before_after.png)
 
 ## ダウンロード
 
@@ -39,7 +39,7 @@ python main.py novel.txt --encoding auto --chapter-pattern "^第.+話" --title "
 - **本のタイトル**: フォルダを一つ入れたときはフォルダ名、ファイルを入れたときはファイル名の共通部分が既定値です。結果は最初のファイルのフォルダに `<タイトル>.epub` として保存されます。
 - エンコーディングはファイルごとに判定します（EUC-KR の話と UTF-8 の話が混ざっていても構いません）。この方式ではファイル内の章パターンは適用しません（1ファイル＝1章）。
 
-![一冊にまとめる](docs/one_book.png)
+![一冊にまとめる](assets/one_book.png)
 
 *図: 話ファイル 10 個を入れて **一冊にまとめる** を選んだ画面。2 の「章」にファイルが章の順に並びます（韓国語 UI）。*
 
@@ -79,7 +79,7 @@ python main.py novel.txt --epub3
 
 新しいバージョンがあればウィンドウの下に一行の通知が出ます。**更新** を押すとしおりツールのページが開き、**後で** を押すとそのバージョンは再通知しません（さらに新しいバージョンが出れば再び通知）。自動でダウンロードしたり置き換えたりはしません。
 
-![新しいバージョンの通知行](docs/update_notice.png)
+![新しいバージョンの通知行](assets/update_notice.png)
 
 *図: 通知行の画面。サーバー応答を偽物（新しいバージョン 0.2.0）にして表示したテスト画面です（韓国語 UI）。*
 
@@ -87,7 +87,7 @@ python main.py novel.txt --epub3
 
 不具合・使いにくい点・ほしい機能は、画面上部の **ご意見を送る** または [https://chaekgalpi.co.kr/en/tools/txttoepub#feedback](https://chaekgalpi.co.kr/en/tools/txttoepub#feedback)（英語ページ）から、ログインなしで送れます。プログラムはそのページをブラウザで開くだけで、自分では何も送りません。[GitHub Issues](https://github.com/microhan1/txt-to-epub/issues) もこれまでどおり受け付けます。
 
-![ご意見を送るリンク](docs/feedback_link.png)
+![ご意見を送るリンク](assets/feedback_link.png)
 
 *図: ウィンドウ右上の「의견 보내기」（ご意見を送る）リンク（韓国語 UI）。*
 
