@@ -433,6 +433,15 @@ class App:
         self.btn_cancel.grid(row=1, column=2, padx=4)
         self.btn_run = self._reg(ttk.Button(bot, command=self.run), "btn_run")
         self.btn_run.grid(row=1, column=3, padx=(4, 0))
+        # ---- "Did this help?": one line under the status, from the third successful run on.
+        # Gridded only then (see _show_ask); no window of its own, it never takes the focus.
+        self.frm_ask = ttk.Frame(bot)
+        self.lbl_ask = self._reg(ttk.Label(self.frm_ask), "ask_question")
+        self.lbl_ask.pack(side="left", padx=(0, 8))
+        self.btn_ask_send = self._reg(ttk.Button(self.frm_ask, command=self._ask_send), "ask_send")
+        self.btn_ask_send.pack(side="left", padx=(0, 4))
+        self.btn_ask_close = self._reg(ttk.Button(self.frm_ask, command=self._ask_close), "ask_close")
+        self.btn_ask_close.pack(side="left")
         self._set_status("status_ready")
         self._apply_mode()
 
@@ -692,16 +701,24 @@ class App:
         self.lbl_update.configure(text=t("update_available", latest=info.latest, current=info.current))
         if not self.frm_update.winfo_manager():
             self.frm_update.grid(row=4, column=0, sticky="ew", padx=12, pady=(2, 0))
-            # The band takes its height from the middle row. At the minimum window size that
-            # row has no slack, so the minimum grows by the band and the window follows.
-            self.root.update_idletasks()
-            w, h = self._min_size
-            self.root.minsize(w, h + self.frm_update.winfo_reqheight() + 2)
+            self._fit_min_size()
+
+    def _fit_min_size(self) -> None:
+        """The update band and the ask line take their height from the middle row. At the
+        minimum window size that row has no slack, so the minimum grows by what is shown
+        and the window follows."""
+        self.root.update_idletasks()
+        w, h = self._min_size
+        if self.frm_update.winfo_manager():
+            h += self.frm_update.winfo_reqheight() + 2
+        if self.frm_ask.winfo_manager():
+            h += self.frm_ask.winfo_reqheight() + 4
+        self.root.minsize(w, h)
 
     def _hide_update_notice(self) -> None:
         self._update_info = None
         self.frm_update.grid_remove()
-        self.root.minsize(*self._min_size)
+        self._fit_min_size()
 
     def _update_open(self) -> None:
         """The tools page, never a download: the site serves the download."""
@@ -727,11 +744,12 @@ class App:
             self._hide_update_notice()
 
     # ------------------------------------------------------------ feedback
-    def send_feedback(self) -> None:
+    def send_feedback(self, medium: str = "feedback") -> None:
         """Open the feedback box on the tool's page. Nothing is sent from here. When
-        no browser opens, the address goes to the log and a message box, to copy."""
+        no browser opens, the address goes to the log and a message box, to copy.
+        `medium` tells the header link (feedback) from the ask line (ask) on the site."""
         self.tip_feedback.hide()  # the note would otherwise linger over the browser
-        url =update_check.feedback_url(version.UPDATE_SLUG, version.APP_VERSION, i18n.current_lang())
+        url = update_check.feedback_url(version.UPDATE_SLUG, version.APP_VERSION, i18n.current_lang(), medium)
         try:
             opened = webbrowser.open(url)
         except Exception:  # webbrowser.Error, OSError: the window must stay up
@@ -739,6 +757,42 @@ class App:
         if not opened:
             self.log("feedback_failed_log", url=url)
             messagebox.showwarning(t("btn_feedback"), t("feedback_failed", url=url), parent=self.root)
+
+    # ------------------------------------------------------------ ask once a run went well
+    def _count_success(self) -> None:
+        """A run saved at least one EPUB (several files at once count once). Only a number
+        goes into settings.json. From the third on, the ask line shows until it is answered."""
+        if self.prefs.ask_off:
+            return  # answered or turned off: nothing more is counted or written
+        show = prefs_mod.count_success(self.prefs)
+        self._save_options()
+        if show:
+            self._show_ask()
+
+    def _show_ask(self) -> None:
+        if self.prefs.ask_off or self._closing:
+            return
+        if not self.frm_ask.winfo_manager():
+            self.frm_ask.grid(row=2, column=0, columnspan=4, sticky="w", pady=(4, 0))
+            self._fit_min_size()
+
+    def _hide_ask(self) -> None:
+        if self.frm_ask.winfo_manager():
+            self.frm_ask.grid_remove()
+            self._fit_min_size()
+
+    def _turn_ask_off(self) -> None:
+        self.prefs.ask_off = True
+        self._save_options()
+        self._hide_ask()
+
+    def _ask_send(self) -> None:
+        """Open the feedback box (utm_medium=ask) and never ask again."""
+        self._turn_ask_off()
+        self.send_feedback("ask")
+
+    def _ask_close(self) -> None:
+        self._turn_ask_off()
 
     # ------------------------------------------------------------ files
     def _on_drop(self, event) -> None:
@@ -1365,6 +1419,8 @@ class App:
         self.progress.configure(value=self.progress["maximum"])
         if self.outputs:
             self.btn_open.configure(state="normal")
+        if count > 0 and self.outputs:
+            self._count_success()  # the line is up before the "done" box below
         msg = t("msg_done", count=count)
         if replaced:
             msg += "\n" + t("msg_replaced", count=replaced)
@@ -1384,6 +1440,7 @@ class App:
         self.btn_cancel.configure(state="normal" if running else "disabled")
         if running:
             self.btn_open.configure(state="disabled")
+            self._hide_ask()  # it belongs to the last result; the next success shows it again
 
     def open_result(self) -> None:
         if not self.outputs:

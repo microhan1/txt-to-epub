@@ -144,8 +144,11 @@
   "update_available": "有新版本 {latest}（当前 {current}）",
   "btn_update": "更新",
   "btn_later": "以后",
-  "btn_feedback": "发送反馈",
+  "btn_feedback": "发送意见和建议",
   "tip_feedback": "告诉我们问题或建议（将打开浏览器）",
   "feedback_failed": "无法打开浏览器。请复制下面的地址并粘贴到浏览器地址栏（按 Ctrl+C 可复制此窗口中的文字）。\n\n{url}",
-  "feedback_failed_log": "无法打开浏览器。反馈页面：{url}"
+  "feedback_failed_log": "无法打开浏览器。反馈页面：{url}",
+  "ask_question": "有帮助吗？欢迎告诉我们使用感受或建议。",
+  "ask_send": "发送意见和建议",
+  "ask_close": "不再显示"
 }

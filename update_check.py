@@ -57,13 +57,18 @@ def page_url(info: UpdateInfo, ui_lang: str | None) -> str:
     return info.url
 
 
-def feedback_url(slug: str, version: str | None, lang: str | None) -> str:
+FEEDBACK_MEDIUMS = ("feedback", "ask")  # the header link / the line after a successful run
+
+
+def feedback_url(slug: str, version: str | None, lang: str | None, medium: str = "feedback") -> str:
     """The feedback box on the tool's page. Built from constants only; the language
     picks the page as in is_korean(). `utm_source=app` is how the site tells the
-    program from a web visitor; the version is percent-encoded and left out when
-    empty; `#feedback` scrolls to the box."""
+    program from a web visitor; `utm_medium` tells the header link (`feedback`) from
+    the line shown after a successful run (`ask`), anything else counts as `feedback`;
+    the version is percent-encoded and left out when empty; `#feedback` scrolls to the box."""
     page = "ko" if is_korean(lang) else "en"
-    query = "utm_source=app&utm_medium=feedback"
+    medium = medium if medium in FEEDBACK_MEDIUMS else "feedback"
+    query = f"utm_source=app&utm_medium={medium}"
     if version and str(version).strip():
         query += "&v=" + urllib.parse.quote(str(version), safe="")
     return f"{FEEDBACK_PAGE[page].format(slug=slug)}?{query}#feedback"

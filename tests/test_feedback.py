@@ -28,7 +28,8 @@ import version  # noqa: E402
 SLUG = "txttoepub"
 KO = "https://chaekgalpi.co.kr/tools/txttoepub?utm_source=app&utm_medium=feedback&v={v}#feedback"
 EN = "https://chaekgalpi.co.kr/en/tools/txttoepub?utm_source=app&utm_medium=feedback&v={v}#feedback"
-LINK_TEXT = {"ko": "의견 보내기", "en": "Send feedback", "ja": "ご意見を送る", "zh-CN": "发送反馈"}
+# renamed 2026-12-04 with the tool pages (hub instruction tool-ask, section 2)
+LINK_TEXT = {"ko": "의견·제안 보내기", "en": "Feedback & suggestions", "ja": "ご意見・ご提案を送る", "zh-CN": "发送意见和建议"}
 
 
 # ---------------------------------------------------------------- g. no network at all
