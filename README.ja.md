@@ -83,13 +83,15 @@ python main.py novel.txt --epub3
 
 *図: 通知行の画面。サーバー応答を偽物（新しいバージョン 0.2.0）にして表示したテスト画面です（韓国語 UI）。*
 
-## ご意見を送る
+## ご意見・ご提案を送る
 
-不具合・使いにくい点・ほしい機能は、画面上部の **ご意見を送る** または [https://chaekgalpi.co.kr/en/tools/txttoepub#feedback](https://chaekgalpi.co.kr/en/tools/txttoepub#feedback)（英語ページ）から、ログインなしで送れます。プログラムはそのページをブラウザで開くだけで、自分では何も送りません。[GitHub Issues](https://github.com/microhan1/txt-to-epub/issues) もこれまでどおり受け付けます。
+使ってみたご感想や、不具合・使いにくい点・ほしい機能は、画面上部の **ご意見・ご提案を送る** または [https://chaekgalpi.co.kr/en/tools/txttoepub#feedback](https://chaekgalpi.co.kr/en/tools/txttoepub#feedback)（英語ページ）から、ログインなしで送れます。プログラムはそのページをブラウザで開くだけで、自分では何も送りません。[GitHub Issues](https://github.com/microhan1/txt-to-epub/issues) もこれまでどおり受け付けます。
 
-![ご意見を送るリンク](assets/feedback_link.png)
+3回目の変換が終わった後からは、状態表示の下に「お役に立ちましたか？」の一行とボタン2つが出ます。どちらかを一度押すと、もう表示されません。設定ファイルには変換の回数とオフの印だけを残します。
 
-*図: ウィンドウ右上の「의견 보내기」（ご意見を送る）リンク（韓国語 UI）。*
+![ご意見・ご提案を送るリンク](assets/feedback_link.png)
+
+*図: ウィンドウ右上の「의견·제안 보내기」（ご意見・ご提案を送る）リンク（韓国語 UI）。*
 
 ## しないこと
 

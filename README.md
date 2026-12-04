@@ -83,13 +83,15 @@ python main.py novel.txt --epub3
 
 *그림: 알림 줄 화면. 서버 응답을 가짜(새 버전 0.2.0)로 넣어 띄운 시험 화면입니다.*
 
-## 의견 보내기
+## 의견·제안 보내기
 
-안 되는 것·불편한 것·바라는 기능은 프로그램 위쪽의 **의견 보내기** 또는 [https://chaekgalpi.co.kr/tools/txttoepub#feedback](https://chaekgalpi.co.kr/tools/txttoepub#feedback)에서 로그인 없이 보낼 수 있습니다. 프로그램은 브라우저로 그 페이지를 열기만 하고 아무것도 보내지 않습니다. [GitHub Issues](https://github.com/microhan1/txt-to-epub/issues)도 그대로 받습니다.
+써 보신 소감이나 안 되는 것·불편한 것·바라는 기능은 프로그램 위쪽의 **의견·제안 보내기** 또는 [https://chaekgalpi.co.kr/tools/txttoepub#feedback](https://chaekgalpi.co.kr/tools/txttoepub#feedback)에서 로그인 없이 보낼 수 있습니다. 프로그램은 브라우저로 그 페이지를 열기만 하고 아무것도 보내지 않습니다. [GitHub Issues](https://github.com/microhan1/txt-to-epub/issues)도 그대로 받습니다.
 
-![의견 보내기 링크](assets/feedback_link.png)
+변환을 세 번째 마친 뒤부터는 상태 줄 아래에 「도움이 됐나요?」 한 줄과 단추 두 개가 붙습니다. 둘 중 하나를 한 번 누르면 다시 나오지 않습니다. 설정 파일에는 변환 횟수와 끔 표시만 남깁니다.
 
-*그림: 창 위쪽 오른편의 「의견 보내기」 링크.*
+![의견·제안 보내기 링크](assets/feedback_link.png)
+
+*그림: 창 위쪽 오른편의 「의견·제안 보내기」 링크.*
 
 ## 하지 않는 것
 
